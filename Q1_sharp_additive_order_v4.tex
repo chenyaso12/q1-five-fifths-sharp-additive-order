@@ -1,0 +1,365 @@
+% Version 4: corrected prior-art citations and clarified the counting step; added AI-use disclosure.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\FD}{\operatorname{FD}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\defic}{\operatorname{def}}
+\newcommand{\NN}{\mathcal N}
+\title{The Sharp Additive Order for the Five-Fifths Power of Graph Subdivisions}
+\author{pengcheng chen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite simple graph $G$, write $G^{m/n}$ for the $m$th power of the graph obtained by replacing every edge of $G$ by a path of length $n$. We prove that the maximum chromatic number of $G^{5/5}$ over graphs of maximum degree at most $D$ is $2D+\Theta(\log\log D)$ as $D\to\infty$. Anastos, Boyadzhiyska, Rathke and Ru\'e give the upper bound $2D+O(\log D)$ for $G^{5/5}$, and a companion preprint gives the same upper bound for list colouring. The present result improves the additive upper bound for ordinary colouring to $O(\log\log D)$ and proves a matching $\Omega(\log\log D)$ lower bound. The upper bound follows from a decomposition of concentrated two-step neighbourhoods, bounded-load repair of random colour sets, and a two-stage matching construction based on transversal matroids. For the lower bound, every colour of any proper colouring is shown to induce a distance-two dominating set of the original regular graph. A weighted obstruction to packing such sets gives the matching lower bound for every sufficiently large degree, even for connected regular bipartite graphs. As a consequence, the minimum fractional domatic number of the ordinary squares of $D$-regular graphs has order $D/\log\log D$.
+\end{abstract}
+
+\section{Introduction}
+All graphs in this paper are finite and simple. The $n$-subdivision $G^{1/n}$ is formed by replacing each edge of $G$ by a path of length $n$, and the $m$th power of a graph joins distinct vertices whose distance is at most $m$. Following Iradmusa~\cite{Iradmusa}, set $G^{m/n}=(G^{1/n})^m$. We use $D$ for the maximum degree and natural logarithms throughout. The vertices of $G$ in its subdivision are called branch vertices; the other vertices are called internal vertices.
+
+Anastos, Boyadzhiyska, Rathke and Ru\'e~\cite[Theorem 1.2]{ABRR} proved that, for every fixed integer $m\ge2$,
+\[
+\left\lfloor\frac m2\right\rfloor D\leq \chi(G^{m/m})\leq \left\lfloor\frac m2\right\rfloor D+C_m\log D.
+\]
+For $m=5$, the coefficient is $\lfloor5/2\rfloor=2$, so their theorem gives
+\[
+2D\leq\chi(G^{5/5})\leq2D+O(\log D).
+\]
+A companion preprint by the author~\cite{ChenList} proves the uniform list-colouring bound
+\[
+\operatorname{ch}(F_k(G))\le kD+O(k+\log(D+1)),
+\]
+where $F_k(G)=G^{(2k+1)/(2k+1)}$ and $\operatorname{ch}$ denotes the list chromatic number. Taking $k=2$ gives the same upper bound for the list chromatic number of $G^{5/5}$. The leading coefficient $2$ for ordinary colouring is already due to Anastos, Boyadzhiyska, Rathke and Ru\'e. The contribution of the present paper is the sharper ordinary-colouring additive term $O(\log\log D)$ together with a matching $\Omega(\log\log D)$ lower bound; no corresponding $O(\log\log D)$ list-colouring bound is claimed here.
+For $G^{3/3}$, the upper bound in \cite[Theorem 1.1]{ABRR} is $D+O(\log D)$. Guiduli's incidence-colouring lower bound for Paley graphs~\cite{Guiduli} gives a matching logarithmic additive lower bound for infinitely many degrees, since incidence colouring is precisely colouring the internal vertices of $G^{3/3}$. This contrasts with the sharp additive order $\Theta(\log\log D)$ for $G^{5/5}$ proved here.
+
+\begin{theorem}[Sharp additive order]\label{thm:main}
+There exist absolute constants $c,C>0$ and an integer $D_0$ such that for every integer $D\ge D_0$:
+\begin{enumerate}
+\item Every graph $G$ with $\Delta(G)\le D$ satisfies
+\[
+\chi(G^{5/5})\le 2D+C\log\log D.
+\]
+\item There exists a connected $D$-regular bipartite graph $G_D$ satisfying
+\[
+\chi(G_D^{5/5})\ge 2D+c\log\log D.
+\]
+\end{enumerate}
+Consequently, if
+\[
+ A_2(D)\coloneqq\sup_{\Delta(G)\le D}\chi(G^{5/5})-2D,
+\]
+then $A_2(D)=\Theta(\log\log D)$.
+\end{theorem}
+
+The construction for the lower bound uses a weighted distance-two domination obstruction. Weighted fractional bottlenecks and complete uniform-hypergraph incidence graphs are not new ideas. In particular, Chuet, Demaret, La and Pirot~\cite[Propositions 8 and 9]{CDLP} use the incidence graph $H_{n,d}$ of the complete $d$-uniform hypergraph to obtain fractional-bottleneck bounds and to rule out certain bounded-$q$ dominating colourings. The two sides of $H_{n,d}$ have degrees $\binom{n-1}{d-1}$ and $d$, respectively, so this incidence construction is not in general regular. Our test vertices use the same general incidence principle. The additional step here is to balance the degrees: a random $d$-regular bipartite base graph with a quantitative covering obstruction is combined with fibre blow-ups and test vertices to produce connected $D$-regular bipartite witnesses. The root-support lemma then converts every proper colouring of the five-fifths power into a distance-two dominating family on this regular graph. The cited work does not give this regular realisation or the resulting lower bound for $\chi(G^{5/5})$. The upper bound builds on the root-palette and local matching approach for diagonal powers in~\cite{ABRR}, but uses two-step neighbourhoods to reduce the required palette overhead.
+
+For a set $X\subseteq V(G)$ let $N(X)=\bigcup_{x\in X}N_G(x)$, where $N_G(x)$ is the open neighbourhood. A distance-$k$ dominating set is a set $S$ such that every vertex is at distance at most $k$ from $S$; equivalently, it is a dominating set of the ordinary power $G^k$. Let $\FD(H)$ denote the fractional domatic number of a graph $H$. Its primal linear programme assigns nonnegative weights $x_S$ to dominating sets, maximising $\sum_S x_S$ subject to $\sum_{S\ni v}x_S\leq1$ for every vertex $v$. By linear-programming duality, a nonnegative vertex weight $y$ satisfying $y(S)\geq1$ for every dominating set certifies $\FD(H)\leq\sum_v y(v)$. An immediate consequence of the proof is the following.
+
+\begin{corollary}\label{cor:dom}
+As $D\to\infty$,
+\[
+\inf_{G\text{ finite simple }D\text{-regular}} \FD(G^2)
+=\Theta\left(\frac{D}{\log\log D}\right).
+\]
+The upper bound in this infimum can be witnessed by connected bipartite graphs.
+\end{corollary}
+
+We prove the lower bound first. The upper bound is established in Sections~\ref{sec:representatives}--\ref{sec:matching}. We use the usual Chernoff bounds for sums of independent Bernoulli variables, the bounded differences inequality, Hall's theorem and the symmetric Lov\'asz local lemma. The only additional graph-colouring input for the upper bound is the frugal-colouring theorem of Molloy and Reed~\cite{MR,MRcorr}; the weaker earlier bound in~\cite{HMR} would also suffice.
+
+\section{A domination obstruction to colouring}\label{sec:lower}
+\subsection{Missing colours in the internal layers}
+For an integer $k\ge1$, represent the internal vertices on an edge $uv$ of the $(2k+1)$-subdivision by $(u,v,i)$ and $(v,u,i)$ for $1\le i\le k$, where $(u,v,i)$ is at distance $i$ from $u$ along that subdivided edge. We call $u$ its tail, $v$ its head, and $i$ its layer. Distinct internal vertices with the same tail form a clique in $G^{(2k+1)/(2k+1)}$.
+
+\begin{lemma}[Root support]\label{lem:root}
+Suppose that $G$ is $D$-regular, $D\ge1$, and that $G^{(2k+1)/(2k+1)}$ is properly coloured from a palette $P$ of size $kD+r$. For each $u\in V(G)$ let $R_u$ be the colours absent from its $kD$ internal vertices with tail $u$. For each $c\in P$ define $S_c=\{u:c\in R_u\}$. Then $|R_u|=r$, and each $S_c$ is a distance-$k$ dominating set. In particular, $r\ge1$ and
+\begin{equation}\label{eq:fdnecess}
+\frac{kD+r}{r}\le \FD(G^k).
+\end{equation}
+If a nonnegative vertex weight $y$ satisfies $y(S)\ge B>0$ for every distance-$k$ dominating set $S$, then
+\begin{equation}\label{eq:weightedlower}
+(kD+r)B\le r\,y(V(G)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The clique with tail $u$ uses $kD$ distinct colours, so $|R_u|=r$. Its union with the branch vertex $u$ is also a clique, giving $r\ge1$. If $u\notin S_c$, there is a unique internal vertex $(u,v,i)$ with colour $c$. If $v\notin S_c$ as well, its unique internal vertex of colour $c$ is $(v,w,j)$. When $w\ne u$ and $j\le i$, their distance along the two edges via $v$ is $(2k+1-i)+j\le2k+1$, which is impossible. When $w=u$, the two vertices are on the same subdivided edge and again cannot have the same colour. Thus every continuation must have $j>i$. There can be at most $k$ steps before reaching $S_c$. This proves the domination assertion. Each vertex belongs to exactly $r$ of the sets $S_c$ (counted with colour multiplicity), so assigning weight $1/r$ to each gives~\eqref{eq:fdnecess}. Summing their vertex weights gives~\eqref{eq:weightedlower}.
+\end{proof}
+
+\subsection{A regular base graph with a covering obstruction}
+\begin{lemma}\label{lem:base}
+For every sufficiently large integer $d$, set $a=d^2$, $n=d^3$ and $s=\lfloor a\log(a)/8\rfloor$. There exists a simple $d$-regular bipartite graph $H$ with parts of size $n$ such that every subset $I$ of the left part with $|I|\le s$ leaves at least $d^{5/2}/2$ vertices of the right part outside $N_H(I)$.
+\end{lemma}
+\begin{proof}
+Choose independently $d$ uniformly random perfect matchings between the two parts, provisionally allowing parallel edges. Fix an $s$-set $I$ in the left part. Its images under the $d$ matchings are independent uniform $s$-sets of the right part. Put $p=s/n$. We may obtain the same distribution by taking $d$ independent layers of Bernoulli-$p$ choices on the right part and conditioning each layer to have exactly $s$ chosen vertices. Since $s$ is a mode of $\operatorname{Bin}(n,p)$, the probability of all these conditioning events is at least $(n+1)^{-d}$.
+
+Before conditioning, the number $X$ of uncovered right vertices has distribution $\operatorname{Bin}(n,(1-p)^d)$. For large $d$, $p\le1/2$ and $pd\le (\log a)/8$. Hence
+\[
+\E X=n(1-p)^d\ge n\exp(-2pd)\ge na^{-1/4}=d^{5/2}.
+\]
+The Chernoff lower-tail bound gives $\Prb(X<d^{5/2}/2)\le \exp(-d^{5/2}/8)$. After conditioning and taking a union bound over the $s$-sets $I$, the probability of failure is at most
+\[
+\binom ns(n+1)^d\exp(-d^{5/2}/8)=\exp(-\Omega(d^{5/2})),
+\]
+since $s\log(en/s)=O(d^2\log^2 d)$. If the property holds for all $s$-sets, it holds for smaller sets by extending them to size $s$.
+
+We also bound from below the probability that all the matchings are edge-disjoint. Given $j$ edge-disjoint matchings already chosen, there are exactly $j$ forbidden positions in each row and column of the next permutation. Greedily match the first $n-2j$ rows: when $m>2j$ columns remain, there are at least $m-j$ choices. The remaining $2j$ rows and columns form a bipartite graph of minimum degree at least $j$, so Hall's theorem supplies a perfect matching. Indeed, a set of at most $j$ rows has at least $j$ neighbours; a larger set cannot omit any column because that column would have fewer than $j$ potential neighbours. The case $j=0$ is trivial. There are therefore at least $(n-j)!/j!$ allowed permutations, out of $n!$. Their proportion is at least $n^{-2j}$. Multiplying over $0\le j<d$, the probability of simplicity is at least
+\[
+ n^{-d(d-1)}=\exp(-O(d^2\log d)).
+\]
+For sufficiently large $d$ this is greater than the probability of failure of the covering property. A choice with both properties exists.
+\end{proof}
+
+\subsection{A regular graph with test vertices}
+Fix the graph $H$ of Lemma~\ref{lem:base}. For a sufficiently large even integer $t$, set
+\[
+ h=2d\binom nd,\qquad t'=t-2\binom{n-1}{d-1}>0.
+\]
+Define a bipartite graph $G_0$ as follows. On the right replace each right vertex $j$ of $H$ by an independent $t$-set $V_j$. On the left replace each left vertex $i$ of $H$ by an independent $t'$-set $U_i$, and add all edges from $U_i$ to $V_j$ whenever $ij\in E(H)$. In addition, for each $d$-subset $J$ of the right types add an independent group of $2d$ test vertices, each adjacent to every vertex in $\bigcup_{j\in J}V_j$. There are $h$ test vertices. These are all the edges.
+
+The left degrees equal $dt$. The right degrees equal $dt'+2d\binom{n-1}{d-1}=dt$. The identity $d\binom nd=n\binom{n-1}{d-1}$ gives $nt'+h=nt$, so $G_0$ has $2nt$ vertices and is simple and $dt$-regular. It is connected: for $d\ge2$, any two distinct right types have a common test neighbour, and every left vertex has a right neighbour.
+
+Give each test vertex weight $s+1$ and each other vertex weight $1$, denoting the resulting weight by $y$. Then $y(V(G_0))=Y=2nt+hs$.
+\begin{lemma}\label{lem:test}
+Every distance-two dominating set $S$ of $G_0$ has $y(S)\ge s+1$.
+\end{lemma}
+\begin{proof}
+If $S$ includes a test vertex, the conclusion is immediate. Otherwise, suppose $|S|\le s$. The left ordinary vertices of $S$ belong to a set $I$ of at most $s$ base types. Lemma~\ref{lem:base} leaves at least $d^{5/2}/2$ right types outside $N_H(I)$. At most $s$ right types contain a vertex of $S$. For large $d$ we have $d^{5/2}/2-s\ge d$. Choose a $d$-set $J$ of the remaining right types. A test vertex corresponding to $J$ has no neighbour in $S$ and is itself outside $S$. Every vertex at distance two from it is a test vertex or lies in an ordinary left type adjacent in $H$ to some type in $J$. Neither possibility meets $S$. This contradicts distance-two domination.
+\end{proof}
+
+\subsection{Realising every large degree}
+Given any sufficiently large integer $D$, use
+\[
+ d=\lfloor\sqrt{\log D}\rfloor,\quad t=2\left\lfloor\frac{D}{2d}\right\rfloor,
+ \quad e=D-dt\in\{0,\ldots,2d-1\}.
+\]
+We have $\log h=O(d\log d)=o(\log D)$, whereas $t\sim D/d$. In particular $t\gg h^2$, and both $t$ and $t'$ are even and at least $2d$ for large $D$. Inside each of the groups $U_i,V_j$ and each $2d$-set of test vertices, add an $e$-regular simple graph. This is possible on every even-sized group of size greater than $e$: on a cyclic order join the $\lfloor e/2\rfloor$ nearest positions on each side, and for odd $e$ also join antipodal positions. Denote the resulting simple connected $D$-regular graph by $G'_D$.
+
+Lemma~\ref{lem:test} remains true for $G'_D$. For a test vertex corresponding to $J$, its distance-two neighbourhood is contained in the union of (i) all test vertices, (ii) the right fibres $V_j$ with $j\in J$, and (iii) ordinary left fibres $U_i$ with $i\in N_H(J)$. The added edges stay inside a single fibre or a single test group, whose vertices all have the same right neighbourhood, so they do not introduce any further ordinary left type or right type into this distance-two neighbourhood. The set $J$ chosen in the proof of Lemma~\ref{lem:test} avoids both the right types occupied by $S$ and the neighbourhood of its occupied left types. Thus the same test vertex remains undominated.
+
+When $e=0$ take $G_D=G'_D$. When $e>0$, take the bipartite double cover of $G'_D$ (each $uv$ is replaced by $(u,0)(v,1)$ and $(u,1)(v,0)$), assigning to each copy of a vertex its original weight. The cover is simple and $D$-regular. Since $G'_D$ is connected and contains a triangle (a new group edge and a common original neighbour), its double cover is connected: an odd closed walk interchanges sheets, and lifted walks reach every vertex of both sheets. The projection of any distance-two dominating set of the double cover is distance-two dominating in $G'_D$ and has no greater weight. Indeed, a path of length at most two in the cover projects to a walk of length at most two in $G'_D$, and deleting duplicate projected vertices can only decrease weight. Hence every such set of $G_D$ has weight at least $s+1$, and the total weight is at most $2Y$. As $h\le t$ and $s\le n$ for large $D$, this total weight is at most $6nt$.
+
+Applying Lemma~\ref{lem:root} with $k=2$ to any colouring with $2D+r$ colours gives
+\[
+ (2D+r)(s+1)\le 6rnt,
+ \qquad
+ r\ge\frac{D(s+1)}{3nt}\ge\frac{s+1}{3a}\ge\frac{\log a}{24}.
+\]
+Here $D\ge dt$ and $n=ad$. Since $a=(\lfloor\sqrt{\log D}\rfloor)^2\sim\log D$, this proves Theorem~\ref{thm:main}(2). For example $c=1/40$ works for all sufficiently large $D$. For the fractional-domatic conclusion, divide the weights by $s+1$. The resulting weights lie in $[0,1]$ and every distance-two dominating set has total weight at least one. The dual programme therefore gives $\FD(G_D^2)\le 6nt/(s+1)=O(D/\log\log D)$, proving one direction of Corollary~\ref{cor:dom}.
+
+\section{Representatives for concentrated neighbourhoods}\label{sec:representatives}
+We now prove the upper bound. It suffices to treat $D$-regular graphs. Indeed, starting with a graph of maximum degree at most $D$, form a new graph from two disjoint copies of the current graph and add the matching edge between corresponding copies of each vertex whose current degree is less than $D$. Every deficient degree increases by exactly one, no degree exceeds $D$, and no multiple edge is created because the two copies were disjoint. Repeating this operation at most $D$ times gives a finite simple $D$-regular supergraph containing the original graph as a subgraph. Subdivision and taking the fifth power preserve this inclusion. For the asymptotic assertion we may take $D$ sufficiently large.
+
+By the frugal-colouring theorem~\cite{MR,MRcorr}, fix a proper branch colouring $b:V(G)\to[D+1]$ in which every colour occurs at most $F=O(\log D/\log\log D)$ times in the neighbourhood of any vertex. Only $F=O(\log^8 D)$ is needed; the result of Hind, Molloy and Reed~\cite{HMR} is sufficient. Let the principal palette be $P_0=[2D]$. Let $K$ be a sufficiently large absolute constant, to be specified in Section~\ref{sec:matching}, and put
+\[
+ a=K\log D,\qquad L=16a,\qquad \beta=\frac{1}{128a^2}.
+\]
+Call a vertex $u$ concentrated if some $J_u\subseteq N(u)$ satisfies $|J_u|\ge D/2$ and $|N(J_u)|\le aD$, fixing one such witness for each concentrated vertex. All other vertices are dispersed.
+
+\begin{lemma}[Local cores]\label{lem:cores}
+There exist pairs $(B_i,W_i)$ of vertex subsets with the following properties:
+\begin{enumerate}
+\item The sets $B_i$ are pairwise disjoint, $|B_i|\le D$, $|W_i|\le aD$.
+\item Each $v\in B_i$ has at least $D/2$ neighbours in $W_i$, and each $w\in W_i$ has at least $D/(16a)$ neighbours in $B_i$. Each vertex belongs to at most $L$ of the sets $W_i$.
+\item For each concentrated $u$, the intersection of $J_u$ with $\bigcup_i B_i$ has size at least $D/4$, and at most $32a^2$ of the sets $B_i$ intersect $J_u$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Maintain a set $U$ of used demand vertices, initially empty. While some concentrated $u$ has $|J'|\ge D/4$, where $J'=J_u\setminus U$, consider the bipartite incidence graph between copies of $J'$ and $N(J')$. (The two parts are regarded as distinct copies even if their original vertices overlap.) Iteratively delete left vertices of current degree less than $D/2$ and right vertices of current degree less than $D/(16a)$. The number of deleted edges is at most $(D/2)|J'|+D^2/16$. From the original $D|J'|$ edges at least $D^2/16$ remain. The surviving parts give a core $(B_i,W_i)$; add $B_i$ to $U$ and continue. This procedure terminates since each $B_i$ is nonempty and disjoint from earlier demand sets.
+
+For a fixed $w$ the neighbours in different $B_i$ are disjoint. Thus its membership in $W_i$ for several $i$ uses at least $D/(16a)$ of its $D$ neighbours per core, proving the overlap bound. Upon termination every $J_u$ of a concentrated vertex contains at least $D/4$ used demand vertices. If $B_i\cap J_u\ne\varnothing$, then $|W_i\cap N(J_u)|\ge D/2$. As $|N(J_u)|\le aD$ and each vertex is in at most $L$ resource sets, at most $2La=32a^2$ cores can meet $J_u$ on the demand side.
+\end{proof}
+
+\begin{lemma}[Small representative sets]\label{lem:reps}
+For $q=\lceil100\log(a+2)\rceil$ there are sets $Q_w\subseteq P_0\setminus\{b_w\}$, $|Q_w|\le q+1$, such that if $u$ is concentrated, $J\subseteq N(u)$ and $D-|J|\le D/16$, then for each $c\in P_0$ at least $D/16$ vertices $v\in J$ satisfy
+\begin{equation}\label{eq:effective}
+b_v\ne c\quad\text{and}\quad c\in Q_w\text{ for some }w\in N(v).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First assign private repair resources to each core. Independently for every vertex $w$ belonging to one or more $W_i$, give it to a uniformly random one of those cores, writing $W'_i$ for the vertices assigned to core $i$. The $W'_i$ are disjoint. For $v\in B_i$ the expected number of neighbours in $W'_i$ is at least $D/(2L)$, and the probability of fewer than $D/(4L)$ is at most $\exp(-D/(16L))$. Each bad event depends on at most $D$ independent assignment variables. Each variable affects at most $D$ such events because the $B_i$ are disjoint. Since $D^2\exp(-D/(16L))\to0$, the symmetric local lemma (dependency degree at most $D^2$) therefore allows us to fix the private sets with
+\begin{equation}\label{eq:private}
+ |N(v)\cap W'_i|\ge D/(4L)\quad(v\in B_i).
+\end{equation}
+
+In a separate random experiment choose each $Q^0_w$ independently as a uniform $q$-subset of $P_0\setminus\{b_w\}$. For $v\in B_i$, $c\in P_0$, at least $D/2-F\ge 2D/5$ neighbours of $v$ in $W_i$ can choose $c$. The probability that none does so is at most $\exp(-q/5)$. Call $c$ bad for core $i$ if more than $\beta D/4$ vertices of $B_i$ have no neighbour in $W_i$ with $c$ in its initial set. Let $X_i$ count the bad colours. By Markov's inequality for the number of uncovered rows of each colour,
+\[
+ \E X_i\le \frac{8D}{\beta}e^{-q/5}=O(D/a^{18})\le D/(2a^8).
+\]
+Changing any one $Q^0_w$ changes the bad status of at most $2q$ colours. The bounded differences inequality, using at most $aD$ variables per core, yields
+\[
+ \Prb(X_i>D/a^8)\le\exp\left(-\frac{D}{8a^{17}q^2}\right).
+\]
+Every such event involves variables in $W_i$, and each variable belongs to at most $L$ cores, so the dependency degree is at most $aDL$. Since $a=K\log D$ and $q=O(\log\log D)$, we have $aDL\exp(-D/(8a^{17}q^2))\to0$. The symmetric local lemma therefore allows all initial choices to be fixed with $X_i\le D/a^8$ simultaneously. This is a new application of the local lemma, not a conditioning of the private-resource experiment.
+
+Repair the bad colours in core $i$ one by one, using only previously unused vertices of $W'_i$. For the current colour $c$, choose a vertex $w$ with $b_w\ne c$ that covers as many as possible of the currently uncovered demand rows in $B_i$, and add $c$ to its set. We verify that this is possible with at most
+\[
+ t_{\rm rep}=\lceil8aL\log(4/\beta)\rceil+1
+\]
+choices per colour. The planned total usage in this core is at most
+\[
+ (D/a^8)t_{\rm rep}=O(D\log a/a^6)\le D/(16L)
+\]
+for large $D$; also $F\le D/(16L)$. As long as the planned usage is not exceeded, every uncovered row has at least $D/(4L)-D/(16L)-F\ge D/(8L)$ private neighbours not used yet and not coloured $c$ by $b$. Summing these incidences and using $|W'_i|\le aD$, one available vertex covers at least a $1/(8aL)$ fraction of the remaining uncovered rows. After at most $t_{\rm rep}$ steps, at most $\beta D/4$ rows remain uncovered. This establishes the plan inductively: repair each bad colour within its allocated number of steps and move to the next. Good colours cannot lose any representatives. The $W'_i$ are disjoint, so at most one colour is added at each vertex across the entire graph. The final sets $Q_w$ have the claimed sizes and avoid $b_w$.
+
+For each concentrated $u$, at least $D/4$ rows of $J_u$ belong to the disjoint $B_i$. For any colour, the number of these rows that have no representative in their full neighbourhood is at most $32a^2\cdot\beta D/4=D/16$. Thus at least $3D/16$ rows of $J_u$ see $c$. Removing at most $D/16$ rows outside $J$ and at most $F\le D/16$ rows of branch colour $c$ leaves at least $D/16$ satisfying~\eqref{eq:effective}.
+\end{proof}
+
+\section{Two-stage matching and completion}\label{sec:matching}
+Fix $p=1/128$ and $\varepsilon=1/1000$, and set $c_p=1-e^{-p/2}$. Choose $K\ge 48\cdot40/p$ in the previous section. Let $H_0=\log(3\mathrm e^2\cdot16^2)$, where $\mathrm e$ is the base of the natural logarithm. Choose
+\[
+ R=\left\lceil\max\left\{64,q+1,\frac{6(H_0+40)}{\varepsilon c_p}\right\}\right\rceil,
+ \quad C_1=q+1+R,\quad M=2D+C_1+1,\quad r=2(C_1+1).
+\]
+In particular $C_1,r=O(\log\log D)$, $R\ge C_1/2$, and for large $D$ we have $M\le3D$, $C_1\le D$. Constants are chosen in this order, with $D$ finally taken sufficiently large.
+
+With $P=[M]$ containing $P_0$, independently extend each fixed $Q_w$ by a uniform sample of $C_1-|Q_w|\ge R$ colours from $P\setminus(Q_w\cup\{b_w\})$, obtaining a set $B_w^*$ of size $C_1$. Put $R_w^*=B_w^*\cup\{b_w\}$. The stars distinguish these palettes from the demand sets of Lemma~\ref{lem:cores} and the scalar parameter $R$.
+
+For each tail $v$, form a bipartite matching problem with rows $w\in N(v)$ and colour set $P\setminus R_v^*$, in which row $w$ permits $B_w^*\setminus R_v^*$. A matching covering all rows supplies the layer-2 colours at tail $v$. We will select a particular random set of matched colours $A_v$. Once a full matching is found, define
+\[
+ P_v=P\setminus(R_v^*\cup A_v),\qquad |P_v|=D.
+\]
+The layer-1 row $v\to w$ will allow the colours $P_v\cap(A_w\cup B_w^*)$. A maximum matching of this second system may leave at most $r$ rows unmatched. We prove simultaneous existence of such choices.
+
+\subsection{High-layer matching and robust rank}
+Fix $v$ and condition on its own palette $R_v^*$. The other random palettes used in its matching problem are independent. Hall failure implies that some $j$ rows have permitted union of size at most $j-1$. The random part of each of those rows' palettes then lies in the union of $R_v^*$ with a fixed $(j-1)$-set of colours, of size at most $C_1+j$. The sample space for every such row has at least $2D+R$ colours, and the sample has size at least $64$. Thus the failure probability is bounded by
+\begin{equation}\label{eq:highhall}
+ \sum_{j=1}^D\binom Dj\binom M{j-1}
+ \left(\frac{C_1+j}{2D+R}\right)^{64j}.
+\end{equation}
+For $j\le\sqrt D$ and large $D$, the ratio in~\eqref{eq:highhall} is at most $D^{-1/2}$; these terms sum to $O(D^{-30})$ since the product of binomial coefficients is at most $(3D^2)^j$. For $j>\sqrt D$, we have $C_1\le j/2$, the ratio is at most $3j/(4D)$, and the binomial product is at most $(3\mathrm e^2D^2/j^2)^j$ (use $\binom M{j-1}\le\binom Mj$). These terms are bounded by
+\[
+ \left[3\mathrm e^2(3/4)^{64}(j/D)^{62}\right]^j
+\]
+and sum to $\exp(-\Omega(\sqrt D))$. Thus the full high-layer matching exists at each fixed tail with failure probability $O(D^{-30})$.
+
+We need a further robust property of these matching systems. Let $z=\lceil D/2\rceil$. Call a tail $v$ rectangle-good if there do not exist a $z$-set of rows $W\subseteq N(v)$ and a $z$-set of colours $T\subseteq P$ such that $B_w^*\cap T=\varnothing$ for all $w\in W$. A fixed such rectangle is empty with probability at most $\exp(-64z(z-1)/M)$: a fixed representative hitting $T$ makes emptiness impossible; otherwise at least $z-1$ target colours remain available in each random sample (only $b_w$ may be excluded). Consequently the failure probability of rectangle-goodness is at most
+\begin{equation}\label{eq:rectangle}
+ 2^{D+M}\exp(-64z(z-1)/M)=\exp((3\log 2-8+o(1))D).
+\end{equation}
+
+Consider the transversal matroid on colours $P\setminus R_v^*$, whose independent sets are the colour sets matchable to distinct rows of $v$'s high-layer system. If $v$ is rectangle-good, then every $T\subseteq P\setminus R_v^*$ of size at least $D-C_1-1$ has rank at least $\lfloor D/4\rfloor$. Otherwise a maximum matching restricted to $T$ would leave at least $z$ unmatched rows and at least $z$ unmatched colours of $T$ for large $D$. There is no permitted edge between unmatched rows and unmatched colours. Because $T$ avoids $R_v^*$, this would give an empty rectangle of the forbidden kind.
+
+\subsection{Independent nominations and matroid extension}\label{subsec:nom}
+The following elementary observation is useful. Suppose each row of a bipartite matching problem nominates at most one allowed colour. The set of distinct nominated colours is matchable: for each distinct colour choose one row nominating it, and no two chosen rows can coincide. Hence the nominated colour set is independent in the transversal matroid and can be extended to a basis. This uses the standard matroid extension property (equivalently the augmenting-path property of bipartite matchings); the extension need not retain the original nomination edges.
+
+Conditional on the palettes, independently at every ordered pair $(v,w)$ with $w\in N(v)$, activate a nomination with probability $p$ and, if activated, choose a uniform colour of $B_w^*$. Retain the nomination only if it avoids $R_v^*$. At tail $v$ let $S_v$ be the set of distinct retained colours. Independently choose a uniform random ordering of $P$ for each tail, and greedily extend $S_v$ to a basis $A_v$ of the transversal matroid, using that ordering and ignoring colours outside its ground set. This defines $A_v$ even when the high-layer matching has less than full rank. All underlying nomination and ordering variables are independent of the palette choices and of one another across rows and tails. In particular, every nominated colour belongs to $A_v$. If the high-layer system has full rank, $|A_v|=D$ and it is the colour set of a full matching.
+
+\subsection{Small low-layer Hall sets}
+Fix $u$. Condition on all palettes and the nominations and ordering at $u$, assuming the high-layer matching systems at all vertices in $N[u]$ have full rank and are rectangle-good. These last assumptions depend only on palettes. Then $P_u$ is determined. For any $v\in N(u)$, the colour set $T_v=P_u\setminus R_v^*$ has size at least $D-C_1-1$ and matroid rank at least $\lfloor D/4\rfloor$ at $v$. The random variables at $v$ are independent of those fixed at $u$. By a Chernoff bound, the probability that more than $D/32$ rows at $v$ activate nominations is $\exp(-\Omega(D))$. Outside this event $|S_v|\le D/32$.
+
+Fix such a seed $S_v$ and reveal the independent ordering used for its greedy extension. If the current independent set is $I$, at least $\rk(T_v)-|I|$ colours of $T_v$ are addable to $I$, by matroid augmentation. An element once rejected remains nonaddable as $I$ grows. Therefore, conditional on the revealed prefix, the next accepted colour is uniform among all currently addable colours. During the first $\lfloor D/8\rfloor$ acceptances in the extension, there are at least $3D/32-O(1)$ addable colours of $T_v$, while the total palette has size at most $3D$. Such acceptances exist because the system has full rank. For sufficiently large $D$ each acceptance has conditional probability at least $1/40$ of hitting $T_v$. The conditional lower bound implies stochastic domination of the hit count by $\operatorname{Bin}(\lfloor D/8\rfloor,1/40)$ (or use the corresponding conditional exponential-moment bound). Thus
+\begin{equation}\label{eq:small}
+ \Prb\bigl(|A_v\cap P_u|<\varepsilon D\bigr)\le \exp(-\Omega(D)),
+\end{equation}
+including the probability of the excessive-nomination event. The estimate is uniform in the fixed palettes and variables at $u$ subject to the stated local hypotheses. By a union bound over the $D$ neighbours, outside an event of probability $\exp(-\Omega(D))$, every low-layer row at $u$ has at least $\varepsilon D$ allowed colours. All nonempty subsets of fewer than $\varepsilon D$ rows then satisfy Hall's condition.
+
+\subsection{Large low-layer Hall sets: a weighted probability bound}\label{subsec:weighted}
+Fix $J\subseteq N(u)$ of size $j\ge\varepsilon D$, and $T\subseteq P$ of size $\tau\ge6$. Define the event
+\[
+ E(J,T)=\{(A_v\cup B_v^*)\cap T=\varnothing\text{ for every }v\in J\}.
+\]
+Here $J,T$ are fixed, with $T$ taken from the entire palette rather than a random set of unused colours. If some $B_v^*$ for $v\in J$ meets $T$, this event is impossible. Otherwise every colour of $T\setminus\{b_v\}$ avoids $R_v^*$. By the independent nominations and the fact that $A_v$ includes all nominated colours, we obtain, for any fixed palettes,
+\begin{equation}\label{eq:cond}
+ \Prb(E(J,T)\mid (B_w^*)_w)\le
+ \exp\left(-\frac p{C_1}\sum_{v\in J}\sum_{w\in N(v)}
+ |B_w^*\cap (T\setminus\{b_v\})|\right).
+\end{equation}
+In particular, overlap among the palettes does not harm this conditional estimate. We have not asserted independence of the final colour sets $A_v$ unconditionally.
+
+Write $d_w=|N(w)\cap J|$, so $\sum_w d_w=Dj$ and $d_w\le D$. From $T$ delete $b_w$ and any branch colour occurring at more than $d_w/2$ of the vertices of $N(w)\cap J$. At most one branch colour can occur more than $d_w/2$ times among the $d_w$ vertices of $N(w)\cap J$, by counting. Properness of $b$ ensures that $b_w$ differs from $b_v$ for every $v\in N(w)$. Thus at most two colours are removed, giving a set $T_w$ with $|T_w|\ge\tau-2\ge\tau/2$. Each colour of $T_w$ survives the removal of $b_v$ for at least $d_w/2$ relevant rows. The double sum in~\eqref{eq:cond} is therefore at least $\tfrac12\sum_w d_w|B_w^*\cap T_w|$.
+
+We record a sampling inequality. If a uniform $m$-subset of an $N$-set contains $X$ members of a fixed $s$-set, then for $t\ge0$,
+\begin{equation}\label{eq:hyper}
+ \E e^{-tX}\le \exp\left(-\frac{ms}{N}(1-e^{-t})\right).
+\end{equation}
+Indeed, independently mark each of the $s$ target elements with probability $1-e^{-t}$. Given the sample, the probability it misses all marks is $e^{-tX}$. Given $\ell$ marks, the probability that the uniform sample misses them is at most $(1-m/N)^\ell$ (by sequentially exposing the absence of the marked elements). Averaging over the marks proves~\eqref{eq:hyper}.
+
+For a fixed $w$ put $t_w=pd_w/(2C_1)$. The representative part of its palette contributes $h_w=|Q_w\cap T_w|$ target colours. The random fill has sample size at least $R$, universe size at most $M$, and target count $|T_w|-h_w$. Using~\eqref{eq:hyper}, we obtain the desired bound provided $t_w\ge(R/M)(1-e^{-t_w})$. This holds for all sufficiently large $D$: since $d_w\ge1$, $t_w\ge p/(2C_1)$, while $R/M\le C_1/(2D)$; and $C_1=O(\log\log D)$, so $D\ge C_1^2/p$ eventually. Hence $t_w\ge R/M\ge(R/M)(1-e^{-t_w})$. We obtain
+\[
+ \E e^{-t_w|B_w^*\cap T_w|}\le
+ \exp\left(-\frac R M|T_w|(1-e^{-t_w})\right).
+\]
+The fixed representative factor $e^{-t_wh_w}$ is included in this inequality. Integrating~\eqref{eq:cond} over the independent palette fills now gives
+\begin{equation}\label{eq:weighted}
+ \Prb(E(J,T))\le\exp\left[-\frac{R\tau}{2M}
+ \sum_{w\in N(J)}(1-e^{-pd_w/(2C_1)})\right].
+\end{equation}
+Two useful consequences, for all sufficiently large $D$, are
+\begin{align}
+ \Prb(E(J,T))&\le \exp(-p\tau |N(J)|/(48D)),\label{eq:dispersed}\\
+ \Prb(E(J,T))&\le \exp(-c_pR\tau j/(6D)).\label{eq:far}
+\end{align}
+For~\eqref{eq:dispersed}, use $d_w\ge1$ on $N(J)$, $1-e^{-p/(2C_1)}\ge p/(4C_1)$, $R\ge C_1/2$ and $M\le3D$. For~\eqref{eq:far}, concavity on $[0,D]$ gives $1-e^{-pd_w/(2C_1)}\ge (d_w/D)c_p$ because $C_1\le D$; sum over $w$ using $\sum_wd_w=Dj$.
+
+\subsection{Counting and excluding all remaining Hall deficiencies}\label{subsec:hall}
+Assume the high-layer systems at $N[u]$ have full rank. If the low-layer matching at $u$ has deficiency more than $r$ (the number of unmatched rows in a maximum matching), the matching deficiency form of Hall's theorem gives a nonempty set $J$ of $j$ rows with allowed union of size at most $j-r-1$. There exists a set $T\subseteq P_u$ with
+\[
+ \tau=|T|=D-j+r+1
+\]
+avoided by every low-layer row in $J$. Since $T\subseteq P_u$, this implies $E(J,T)$. Small $j<\varepsilon D$ are handled in~\eqref{eq:small}; henceforth $j\ge\varepsilon D$. We have $r+1\le\tau\le D$ for large $D$. For a given $\tau$ the number of choices of $J,T$ from $N(u)$ and the whole palette $P$ is at most
+\begin{equation}\label{eq:entropy}
+ \binom Dj\binom M\tau
+ \le \left[3\mathrm e^2(D/\tau)^2\right]^\tau
+ \le (3D)^{2\tau}.
+\end{equation}
+For the first inequality use $D-j\le\tau$, $M\le3D$, and the monotonicity of $x\log(\mathrm e D/x)$ for $0\le x\le D$, with its continuous value at zero. For the second, $\tau\ge r+1\ge2$ and hence $3\mathrm e^2/\tau^2\le9$.
+
+There are three cases.
+
+\emph{Case 1: $D-j>D/16$.} Then $\tau>D/16$ and the first bound in~\eqref{eq:entropy} is at most $e^{H_0\tau}$. By~\eqref{eq:far} and the choice of $R$, the probability of each event is at most $e^{-(H_0+40)\tau}$. Summing over choices and $\tau>D/16$ gives $\exp(-\Omega(D))$.
+
+\emph{Case 2: $D-j\le D/16$ and $u$ is dispersed.} Then $|J|\ge15D/16>D/2$, and by definition $|N(J)|>aD$. By~\eqref{eq:dispersed} and the choice of $K$, the probability of each event is at most $D^{-40\tau}$.
+
+\emph{Case 3: $D-j\le D/16$ and $u$ is concentrated.} Lemma~\ref{lem:reps} guarantees at least $D/16$ effective rows for each principal colour, and $Q_w\subseteq B_w^*$ for every $w$. At most $C_1+1$ colours of $T$ lie outside $P_0$; since $\tau\ge r+1>2(C_1+1)$, at least $\tau/2$ lie in $P_0$. For each such principal colour, each of its at least $D/16$ effective rows contributes at least one pair $(v,w)$ to the double sum in~\eqref{eq:cond}. Thus the double sum is at least $D\tau/32$, deterministically. Hence the event has probability at most $\exp(-pD\tau/(32C_1))\le D^{-40\tau}$ for large $D$.
+
+In Cases 2 and 3, using the crude bound in~\eqref{eq:entropy} and summing gives $O(D^{-18})$. The estimates are unconditional for fixed $J,T$ and do not rely on $T$ being a subset of a random unused palette. Combining the three cases with~\eqref{eq:small} proves that the probability of low-layer deficiency greater than $r$ at $u$, together with full rank and rectangle-goodness throughout $N[u]$, is $O(D^{-18})$.
+
+\subsection{Simultaneous choice and verification of proper colouring}
+Let the bad event at $u$ be either failure of full high-layer rank at $u$, failure of rectangle-goodness at $u$, or deficiency greater than $r$ at $u$ while all the high-layer systems in $N[u]$ have full rank and are rectangle-good. By the preceding estimates the probability is $O(D^{-10})$. For the dependency check, regard the random variables as independent primitive variables: one palette-fill sample at each vertex, one activation/index variable for each ordered pair $(v,w)$ with $w\in N(v)$, and one random ordering at each tail. The bad event at $u$ depends only on palette fills at vertices within distance at most two of $u$, and on activation/index and ordering variables whose tail is within distance at most one of $u$. The representatives, private resources and branch colouring have already been fixed. Events at centres at distance greater than four therefore depend on disjoint collections of primitive variables. Thus the dependency degree is $O(D^4)$. Since each bad event has probability $O(D^{-10})$, the symmetric Lov\'asz local lemma criterion $e\,\Prb(B_u)(\Delta_{\rm dep}+1)\le1$ holds for all sufficiently large $D$. Hence there is a choice with none of the bad events occurring. All high-layer matchings are now full and all low-layer deficiencies are at most $r$.
+
+Assign the layer-2 colours using the selected high-layer bases, and the layer-1 colours using maximum matchings in the low-layer systems. Leave unmatched layer-1 vertices uncoloured. We verify that the resulting partial colouring with the already assigned branch colours is proper. At a common tail the internal colours are distinct, and all avoid the branch colour. A layer-2 vertex with head $v$ has colour in $B_v^*$, which is disjoint from all outgoing colours at $v$ and from $b_v$. A layer-1 vertex with head $v$ has colour in $A_v\cup B_v^*$, disjoint from the layer-1 outgoing colours $P_v$ and from $b_v$.
+
+For clarity, the full adjacency check is as follows. Two internal vertices on the same original edge are adjacent. Oppositely directed vertices on it cannot share a colour: if either is in layer 2, its colour belongs to the root palette of the other tail; if both are in layer 1, the incoming colour is disjoint from the outgoing layer-1 palette at that tail. On different original edges, a head-to-tail pair $(u,v,i),(v,w,j)$ is adjacent precisely when $5-i+j\le5$, or $j\le i$, and the preceding palette restrictions exclude equality of their colours in exactly these cases. Different edges with a common head have both internal vertices at distance at least three from that head, so they are not adjacent on its account. A different route through original vertices cannot create an additional conflict: using distinct original vertices as the first and last branch vertices costs at least $1+5+1=7$ edges. The same-tail case was already checked. An internal vertex is adjacent to its two endpoints, and no other branch vertex, because reaching any other branch vertex requires at least six edges. Two branch vertices are adjacent exactly when adjacent in $G$. These conditions establish the claimed legality.
+
+\begin{lemma}[Deficiency repair]\label{lem:repair}
+A proper partial colouring of $G^{5/5}$ that colours all branch vertices and leaves at most $r$ uncoloured internal vertices at each tail can be completed with at most $3r$ additional colours.
+\end{lemma}
+\begin{proof}
+Number the uncoloured vertices at each tail injectively by indices $1,\ldots,r$. For one index, view its vertices as directed edges of $G$ with outdegree at most one. The underlying simple graph has at most as many edges as vertices in every induced subgraph (count the directed edges with tails in that subgraph). It is therefore 2-degenerate and admits a proper three-colouring. Assign each internal vertex of this index the colour of its tail in that three-colouring. There is no same-tail conflict for this index. Every conflict between distinct tails must be between consecutive directed edges or opposite directions of one edge, by the adjacency description above. Their tails are adjacent in the underlying graph of this index. Thus the three-colouring resolves every conflict. Use three new colours disjoint from all other colours for each index.
+\end{proof}
+
+Applying Lemma~\ref{lem:repair} to the constructed partial colouring yields a full colouring with at most
+\[
+ M+3r=2D+7(C_1+1)=2D+O(\log\log D)
+\]
+colours. The regularisation at the beginning of Section~\ref{sec:representatives} proves the upper bound for all graphs of maximum degree at most $D$. The constants are absolute, independent of the order of the graph. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Fractional domatic consequence and scope}
+For any finite $D$-regular graph, the upper bound just proved gives a colouring with at most $2D+C\log\log D$ colours. Pad its palette, if necessary, to size $2D+r_D$, where $r_D\coloneqq\max\{1,\lceil C\log\log D\rceil\}=O(\log\log D)$. Lemma~\ref{lem:root} gives $\FD(G^2)\ge(2D+r_D)/r_D=\Omega(D/\log\log D)$ uniformly over these graphs. The weighted construction in Section~\ref{sec:lower} gives a matching upper bound for the infimum, including connected bipartite witnesses. This proves Corollary~\ref{cor:dom}.
+
+The root-support condition of Lemma~\ref{lem:root} is necessary, not sufficient, for a colouring. The lower-bound construction is specifically an obstruction for distance two: it need not obstruct domination at larger distances. The present $O(\log\log D)$ upper bound is for ordinary colouring; the companion preprint~\cite{ChenList} gives a uniform list-colouring bound of order $kD+O(k+\log(D+1))$, but does not yield this sharper additive term when $k=2$. Whether the $O(\log\log D)$ additive order can hold for list colouring is left open here. The sharp additive orders for higher odd diagonal powers are also left open.
+
+\section*{AI-use disclosure}
+The text of this manuscript was primarily generated by AI. No part of the contribution is declared to have been checked and understood by a human.
+
+\begin{thebibliography}{9}
+\bibitem{ABRR} M. Anastos, S. Boyadzhiyska, S. Rathke and J. Ru\'e, On the chromatic number of powers of subdivisions of graphs, \emph{Discrete Applied Mathematics} \textbf{360} (2025), 506--511. \href{https://doi.org/10.1016/j.dam.2024.10.002}{doi:10.1016/j.dam.2024.10.002}.
+\bibitem{CDLP} Q. Chuet, H. Demaret, H. La and F. Pirot, Fractional domatic number and minimum degree, \emph{arXiv:2508.19617}, version 3 (24 November 2026). \url{https://arxiv.org/abs/2508.19617v3}.
+\bibitem{ChenList} pengcheng chen, Uniform List Colouring of Odd Diagonal Powers of Graph Subdivisions, \emph{aiXiv:2612.01856}, version 1 (submitted 4 December 2026). \url{https://aixiv.online/abs/2612.01856}.
+\bibitem{Guiduli} B. Guiduli, On incidence coloring and star arboricity of graphs, \emph{Discrete Mathematics} \textbf{163} (1997), 275--278. \href{https://doi.org/10.1016/0012-365X(95)00342-T}{doi:10.1016/0012-365X(95)00342-T}.
+\bibitem{HMR} H. Hind, M. Molloy and B. Reed, Colouring a graph frugally, \emph{Combinatorica} \textbf{17} (1997), 469--482. \href{https://doi.org/10.1007/BF01195001}{doi:10.1007/BF01195001}.
+\bibitem{Iradmusa} M. N. Iradmusa, On colorings of graph fractional powers, \emph{Discrete Mathematics} \textbf{310} (2010), 1551--1556. \href{https://doi.org/10.1016/j.disc.2010.01.017}{doi:10.1016/j.disc.2010.01.017}.
+\bibitem{MR} M. Molloy and B. Reed, Asymptotically optimal frugal colouring, \emph{Journal of Combinatorial Theory, Series B} \textbf{100} (2010), 226--246. \href{https://doi.org/10.1016/j.jctb.2009.07.002}{doi:10.1016/j.jctb.2009.07.002}.
+\bibitem{MRcorr} M. Molloy and B. Reed, Corrigendum to ``Asymptotically optimal frugal colouring'', \emph{Journal of Combinatorial Theory, Series B} \textbf{100} (2010), 247--249. \href{https://doi.org/10.1016/j.jctb.2009.11.002}{doi:10.1016/j.jctb.2009.11.002}.
+\end{thebibliography}
+\end{document}
